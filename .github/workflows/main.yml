@@ -1,51 +1,11 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:play_earn/main.dart';
 
-name: Build PLAY EARN APK
+void main() {
+  testWidgets('PLAY EARN app launches', (WidgetTester tester) async {
+    await tester.pumpWidget(const PlayEarnApp());
 
-on:
-  push:
-    branches:
-      - main
-  workflow_dispatch:
-
-permissions:
-  contents: read
-
-jobs:
-  build:
-    name: Build Android APK
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Setup Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-
-      - name: Generate Android project
-        run: flutter create --project-name play_earn --platforms=android .
-
-      - name: Install dependencies
-        run: flutter pub get
-
-      - name: Check Flutter project
-        run: flutter analyze
-
-      - name: Build release APK
-        run: flutter build apk --release
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: PLAY-EARN-APK
-          path: build/app/outputs/flutter-apk/app-release.apk
-          if-no-files-found: error
-          retention-days: 7
+    expect(find.text('PLAY & EARN'), findsOneWidget);
+    expect(find.text('Selamat Datang!'), findsOneWidget);
+  });
+}
